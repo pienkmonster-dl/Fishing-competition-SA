@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#123b35">
+<title>Fishing Companion SA</title>
+<link rel="manifest" href="manifest.json">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand-mark">🎣</div>
+  <div><h1>Fishing Companion SA</h1><p>Explore • Fish • Record • Improve</p></div>
+</header>
+<nav class="tabs" aria-label="Main navigation">
+  <button class="tab active" data-tab="map">Map</button>
+  <button class="tab" data-tab="catches">Catch diary</button>
+  <button class="tab" data-tab="locations">Locations</button>
+  <button class="tab" data-tab="guide">Fish guide</button>
+</nav>
+<main>
+  <section id="map" class="panel active">
+    <div class="section-head">
+      <div><h2>Fishing map</h2><p>Explore places and save your own spots.</p></div>
+      <button id="locateBtn" class="secondary">My location</button>
+    </div>
+    <div class="filters">
+      <select id="waterFilter" aria-label="Filter water type">
+        <option value="all">All water types</option><option>D am</option>
+        <option>River</option><option>Lake</option><option>Estuary</option><option>Coast</option>
+      </select>
+      <select id="speciesFilter" aria-label="Filter species">
+        <option value="all">All species</option><option>Bass</option><option>Carp</option>
+        <option>Barbel</option><option>Tilapia / Kurper</option><option>Trout</option><option>Other</option>
+      </select>
+    </div>
+    <div id="mapView" role="application" aria-label="Fishing locations map"></div>
+    <p class="hint">Tap the map to add a fishing spot. Map tiles require an internet connection.</p>
+    <div class="legend">
+      <span><i class="dot green"></i> Catch recorded</span>
+      <span><i class="dot amber"></i> Potential spot</span>
+      <span><i class="dot gray"></i> Unverified</span>
+    </div>
+    <div class="card">
+      <h3>Add a location or fishing spot</h3>
+      <p id="pickedCoords" class="muted">Tap a point on the map to choose its position.</p>
+      <form id="locationForm" class="form-grid">
+        <input id="locName" placeholder="Name (e.g. Emmarentia Dam)" required>
+        <select id="locType"><option value="Dam">Dam</option><option>River</option><option>Lake</option><option>Estuary</option><option>Coast</option><option>Other</option></select>
+        <select id="locSpecies"><option>Bass</option><option>Carp</option><option>Barbel</option><option>Tilapia / Kurper</option><option>Trout</option><option>Other</option></select>
+        <select id="locStatus"><option value="unverified">Unverified</option><option value="potential">Potential spot</option><option value="catch">Catch recorded</option></select>
+        <textarea id="locNotes" placeholder="Notes: bank access, structure, depth, current, rules..."></textarea>
+        <button class="primary" type="submit">Save fishing spot</button>
+      </form>
+    </div>
+  </section>
+
+  <section id="catches" class="panel">
+    <div class="section-head"><div><h2>Catch diary</h2><p>Build your own record of what works.</p></div></div>
+    <form id="catchForm" class="card form-grid">
+      <input id="catchPlace" placeholder="Water / location name" required>
+      <select id="catchSpecies"><option>Bass</option><option>Carp</option><option>Barbel</option><option>Tilapia / Kurper</option><option>Trout</option><option>Other</option></select>
+      <input id="catchBait" placeholder="Bait or lure (e.g. sweetcorn)" required>
+      <input id="catchTime" type="time">
+      <input id="catchWeight" type="number" min="0" step="0.01" placeholder="Weight (kg, optional)">
+      <input id="catchLength" type="number" min="0" step="1" placeholder="Length (cm, optional)">
+      <select id="catchResult"><option>Caught fish</option><option>Had bites</option><option>No bites</option></select>
+      <textarea id="catchNotes" placeholder="Weather, water conditions, exact spot, anything you noticed..."></textarea>
+      <button class="primary" type="submit">Save catch record</button>
+    </form>
+    <div id="catchList" class="stack"></div>
+  </section>
+
+  <section id="locations" class="panel">
+    <div class="section-head"><div><h2>My fishing locations</h2><p>Your saved dams, rivers, lakes and coastal spots.</p></div></div>
+    <div id="locationList" class="stack"></div>
+  </section>
+
+  <section id="guide" class="panel">
+    <div class="section-head"><div><h2>Quick fish guide</h2><p>Starter notes; local rules and seasons always take priority.</p></div></div>
+    <div class="guide-grid">
+      <article class="card"><h3>🐟 Bass</h3><p>Look around weed edges, shade, submerged structure and drop-offs. Try soft plastics, spinnerbaits and surface lures in low light.</p></article>
+      <article class="card"><h3>🌽 Carp</h3><p>Try sweetcorn, dough, maize-based groundbait or suitable boilies. Pre-bait lightly and avoid feeding too much.</p></article>
+      <article class="card"><h3>🐈 Barbel</h3><p>Often worth trying deeper holes, slower water and areas near current breaks. Use locally appropriate bait and tackle.</p></article>
+      <article class="card"><h3>🌿 Tilapia / Kurper</h3><p>Look near warm, sheltered margins and vegetation. Small baits and light tackle can be useful.</p></article>
+      <article class="card"><h3>🏞️ Rivers</h3><p>Check pools, bends, undercut banks, eddies and the softer water beside faster current. Never enter unsafe flows.</p></article>
+      <article class="card"><h3>⚠️ Before you fish</h3><p>Check whether fishing is permitted, licence requirements, size/bag limits, access rules and any local closures.</p></article>
+    </div>
+  </section>
+</main>
+<footer>Fishing Companion SA · Your fishing records stay on this device in this first version.</footer>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

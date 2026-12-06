@@ -1,0 +1,10 @@
+{
+  "name": "Fishing Companion SA",
+  "short_name": "Fishing SA",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#f4f6f2",
+  "theme_color": "#123b35",
+  "description": "A personal fishing map and catch diary for South Africa.",
+  "icons": []
+}
