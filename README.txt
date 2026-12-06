@@ -1,17 +1,14 @@
-FISHING COMPANION SA — FIRST VERSION
+# Fishing Companion SA – Version 2
 
-Files:
-- index.html: app screens
-- style.css: phone-friendly layout
-- app.js: map, saved locations and catch diary
-- manifest.json and sw.js: basic install/offline app shell
+## What's new
+- Catch diary can attach the phone's GPS position to each catch.
+- The map displays catch-density circles from GPS-tagged **Caught fish** records.
+- Species filter also filters the catch-density layer.
+- Density is based on recorded catches in this app, not a scientific estimate of fish population.
+- Fixed the Dam filter label.
 
-IMPORTANT:
-1. The map uses Leaflet and OpenStreetMap tiles from the internet.
-2. Catch records and saved spots are stored in this browser on this device (localStorage).
-3. This first version does not sync between devices and does not contain verified fish-density data.
-4. A saved spot requires tapping the map to select coordinates first.
-5. Always check local fishing permissions, licences and regulations before fishing.
+## Upload
+Replace the existing `index.html`, `app.js`, `style.css`, `manifest.json`, `sw.js`, and `README.txt` in the GitHub repository with these files.
 
-To publish:
-Upload all files to the root of a GitHub Pages repository, keeping their filenames.
+## Important
+Older catch records without GPS coordinates remain in the diary but cannot appear in the catch-density layer. New catches need the angler to tap “Tag catch with my GPS location” and allow location access.

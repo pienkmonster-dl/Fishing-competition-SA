@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#123b35">
+<meta name="description" content="A personal fishing map and catch diary for South Africa.">
 <title>Fishing Companion SA</title>
 <link rel="manifest" href="manifest.json">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
@@ -28,7 +29,7 @@
     </div>
     <div class="filters">
       <select id="waterFilter" aria-label="Filter water type">
-        <option value="all">All water types</option><option>D am</option>
+        <option value="all">All water types</option><option>Dam</option>
         <option>River</option><option>Lake</option><option>Estuary</option><option>Coast</option>
       </select>
       <select id="speciesFilter" aria-label="Filter species">
@@ -36,8 +37,14 @@
         <option>Barbel</option><option>Tilapia / Kurper</option><option>Trout</option><option>Other</option>
       </select>
     </div>
-    <div id="mapView" role="application" aria-label="Fishing locations map"></div>
-    <p class="hint">Tap the map to add a fishing spot. Map tiles require an internet connection.</p>
+    <div class="density-key">
+      <strong>Catch density</strong>
+      <span><i class="dot low"></i> 1 catch</span>
+      <span><i class="dot medium"></i> 2–3 catches</span>
+      <span><i class="dot high"></i> 4+ catches</span>
+    </div>
+    <div id="mapView" role="application" aria-label="Fishing locations and catch density map"></div>
+    <p class="hint">Density circles are based only on GPS-tagged catches recorded by anglers using this app. They are not a prediction of fish population. Map tiles require internet.</p>
     <div class="legend">
       <span><i class="dot green"></i> Catch recorded</span>
       <span><i class="dot amber"></i> Potential spot</span>
@@ -45,7 +52,7 @@
     </div>
     <div class="card">
       <h3>Add a location or fishing spot</h3>
-      <p id="pickedCoords" class="muted">Tap a point on the map to choose its position.</p>
+      <p id="pickedCoords" class="muted">Tap the map to choose its position.</p>
       <form id="locationForm" class="form-grid">
         <input id="locName" placeholder="Name (e.g. Emmarentia Dam)" required>
         <select id="locType"><option value="Dam">Dam</option><option>River</option><option>Lake</option><option>Estuary</option><option>Coast</option><option>Other</option></select>
@@ -56,7 +63,6 @@
       </form>
     </div>
   </section>
-
   <section id="catches" class="panel">
     <div class="section-head"><div><h2>Catch diary</h2><p>Build your own record of what works.</p></div></div>
     <form id="catchForm" class="card form-grid">
@@ -67,17 +73,17 @@
       <input id="catchWeight" type="number" min="0" step="0.01" placeholder="Weight (kg, optional)">
       <input id="catchLength" type="number" min="0" step="1" placeholder="Length (cm, optional)">
       <select id="catchResult"><option>Caught fish</option><option>Had bites</option><option>No bites</option></select>
+      <button id="catchGpsBtn" class="secondary" type="button">Tag catch with my GPS location</button>
+      <p id="catchGpsStatus" class="gps-status">GPS not added. You can still save a catch, but it will not appear in catch-density mapping.</p>
       <textarea id="catchNotes" placeholder="Weather, water conditions, exact spot, anything you noticed..."></textarea>
       <button class="primary" type="submit">Save catch record</button>
     </form>
     <div id="catchList" class="stack"></div>
   </section>
-
   <section id="locations" class="panel">
     <div class="section-head"><div><h2>My fishing locations</h2><p>Your saved dams, rivers, lakes and coastal spots.</p></div></div>
     <div id="locationList" class="stack"></div>
   </section>
-
   <section id="guide" class="panel">
     <div class="section-head"><div><h2>Quick fish guide</h2><p>Starter notes; local rules and seasons always take priority.</p></div></div>
     <div class="guide-grid">
@@ -90,7 +96,7 @@
     </div>
   </section>
 </main>
-<footer>Fishing Companion SA · Your fishing records stay on this device in this first version.</footer>
+<footer>Fishing Companion SA · Your fishing records stay on this device in this version.</footer>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script src="app.js"></script>
 </body>
